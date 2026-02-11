@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinControl — Dashboard Financiero</title>
+    <meta name="description" content="Dashboard financiero inteligente para el control de tus finanzas personales.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">FinControl</span>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="transacciones">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+                </svg>
+                <span>Transacciones</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>Analíticas</span>
+            </a>
+            <a href="#" class="nav-item" data-section="metas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                </svg>
+                <span>Metas</span>
+            </a>
+            <a href="#" class="nav-item" data-section="ajustes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                </svg>
+                <span>Ajustes</span>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">Carlos García</span>
+                    <span class="user-role">Pro Member</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                    <p class="page-subtitle" id="page-subtitle">Bienvenido de vuelta, Carlos 👋</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Buscar transacciones..." id="search-input">
+                </div>
+                <div class="period-selector">
+                    <button class="period-btn">Sem</button>
+                    <button class="period-btn active">Mes</button>
+                    <button class="period-btn">Año</button>
+                </div>
+                <button class="notification-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" />
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <div class="section-view active" id="view-dashboard">
+            <!-- KPIs -->
+            <div class="kpi-section">
+                <div class="kpi-card kpi-balance">
+                    <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Balance Total</span>
+                        <span class="kpi-value" data-target="47850">$0.00</span>
+                        <span class="kpi-trend positive">↑ 12.5% vs mes anterior</span>
+                    </div>
+                    <canvas class="kpi-sparkline" id="sparkline-balance" width="80" height="30"></canvas>
+                </div>
+                <div class="kpi-card kpi-income">
+                    <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="19" x2="12" y2="5" />
+                            <polyline points="5 12 12 5 19 12" />
+                        </svg></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Ingresos Mensuales</span>
+                        <span class="kpi-value" data-target="15230">$0.00</span>
+                        <span class="kpi-trend positive">↑ 7.2% vs mes anterior</span>
+                    </div>
+                    <canvas class="kpi-sparkline" id="sparkline-income" width="80" height="30"></canvas>
+                </div>
+                <div class="kpi-card kpi-expenses">
+                    <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <polyline points="19 12 12 19 5 12" />
+                        </svg></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Gastos Mensuales</span>
+                        <span class="kpi-value" data-target="8420">$0.00</span>
+                        <span class="kpi-trend negative">↑ 5.3% vs mes anterior</span>
+                    </div>
+                    <canvas class="kpi-sparkline" id="sparkline-expenses" width="80" height="30"></canvas>
+                </div>
+                <div class="kpi-card kpi-savings">
+                    <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+                        </svg></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Ahorro Mensual</span>
+                        <span class="kpi-value" data-target="6809">$0.00</span>
+                        <span class="kpi-trend positive">↑ 9.8% vs mes anterior</span>
+                    </div>
+                    <canvas class="kpi-sparkline" id="sparkline-savings" width="80" height="30"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Ingresos vs Gastos</h2>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-dot income"></div><span>Ingresos</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot expenses"></div><span>Gastos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-body"><canvas id="chart-income-expenses"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Distribución de Gastos</h2>
+                    </div>
+                    <div class="chart-body-donut"><canvas id="chart-categories"></canvas></div>
+                    <div class="donut-legend" id="donut-legend"></div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="bottom-section">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h2>Transacciones Recientes</h2>
+                        <div class="table-filters">
+                            <select class="filter-select" id="filter-category">
+                                <option value="todas">Todas las categorías</option>
+                                <option value="Salario">Salario</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Inversiones">Inversiones</option>
+                                <option value="Alimentación">Alimentación</option>
+                                <option value="Vivienda">Vivienda</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Entretenimiento">Entretenimiento</option>
+                                <option value="Servicios">Servicios</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Educación">Educación</option>
+                            </select>
+                            <select class="filter-select" id="filter-type">
+                                <option value="todos">Todos los tipos</option>
+                                <option value="ingreso">Ingresos</option>
+                                <option value="gasto">Gastos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Categoría</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-pagination">
+                        <button class="pagination-btn" id="prev-page">← Anterior</button>
+                        <span class="pagination-info" id="pagination-info">Página 1 de 1</span>
+                        <button class="pagination-btn" id="next-page">Siguiente →</button>
+                    </div>
+                </div>
+                <div class="side-panel">
+                    <div class="goals-card">
+                        <div class="card-header-small">
+                            <h3>🎯 Metas Financieras</h3>
+                        </div>
+                        <div class="goals-list" id="goals-list"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header-small">
+                            <h3>📊 Resumen por Categoría</h3>
+                        </div>
+                        <div class="category-bars" id="category-bars"></div>
+                    </div>
+                    <div class="upcoming-card">
+                        <div class="card-header-small">
+                            <h3>📅 Próximos Pagos</h3>
+                        </div>
+                        <div class="upcoming-list" id="upcoming-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TRANSACCIONES VIEW ==================== -->
+        <div class="section-view" id="view-transacciones">
+            <div class="tx-summary-row">
+                <div class="tx-summary-card">
+                    <div class="tx-summary-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="19" x2="12" y2="5" />
+                            <polyline points="5 12 12 5 19 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="tx-summary-label">Total Ingresos</span>
+                        <span class="tx-summary-value" id="tx-total-income">$0.00</span>
+                    </div>
+                </div>
+                <div class="tx-summary-card">
+                    <div class="tx-summary-icon red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <polyline points="19 12 12 19 5 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="tx-summary-label">Total Gastos</span>
+                        <span class="tx-summary-value" id="tx-total-expenses">$0.00</span>
+                    </div>
+                </div>
+                <div class="tx-summary-card">
+                    <div class="tx-summary-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="tx-summary-label">Total Transacciones</span>
+                        <span class="tx-summary-value" id="tx-total-count">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tx-toolbar">
+                <div class="tx-filters-row">
+                    <select class="filter-select" id="tx-filter-category">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="Salario">Salario</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Inversiones">Inversiones</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Vivienda">Vivienda</option>
+                        <option value="Transporte">Transporte</option>
+                        <option value="Entretenimiento">Entretenimiento</option>
+                        <option value="Servicios">Servicios</option>
+                        <option value="Salud">Salud</option>
+                        <option value="Educación">Educación</option>
+                    </select>
+                    <select class="filter-select" id="tx-filter-type">
+                        <option value="todos">Todos los tipos</option>
+                        <option value="ingreso">Ingresos</option>
+                        <option value="gasto">Gastos</option>
+                    </select>
+                    <input type="text" class="filter-input" id="tx-search" placeholder="🔍 Buscar transacción...">
+                </div>
+                <button class="btn-primary" id="btn-add-transaction">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Nueva Transacción
+                </button>
+            </div>
+            <div class="table-card full-width-table">
+                <div class="table-wrapper">
+                    <table class="transactions-table" id="tx-full-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="date">Fecha ↕</th>
+                                <th>Descripción</th>
+                                <th>Categoría</th>
+                                <th class="sortable" data-sort="amount">Monto ↕</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-full-body"></tbody>
+                    </table>
+                </div>
+                <div class="table-pagination">
+                    <button class="pagination-btn" id="tx-prev-page">← Anterior</button>
+                    <span class="pagination-info" id="tx-pagination-info">Página 1 de 1</span>
+                    <button class="pagination-btn" id="tx-next-page">Siguiente →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ANALYTICS VIEW ==================== -->
+        <div class="section-view" id="view-analytics">
+            <div class="analytics-kpi-row">
+                <div class="analytics-kpi-card">
+                    <span class="analytics-kpi-label">Promedio Ingresos</span>
+                    <span class="analytics-kpi-value" id="analytics-avg-income">—</span>
+                </div>
+                <div class="analytics-kpi-card">
+                    <span class="analytics-kpi-label">Promedio Gastos</span>
+                    <span class="analytics-kpi-value" id="analytics-avg-expenses">—</span>
+                </div>
+                <div class="analytics-kpi-card">
+                    <span class="analytics-kpi-label">Tasa de Ahorro</span>
+                    <span class="analytics-kpi-value" id="analytics-savings-rate">—</span>
+                </div>
+                <div class="analytics-kpi-card">
+                    <span class="analytics-kpi-label">Mayor Categoría</span>
+                    <span class="analytics-kpi-value" id="analytics-top-category">—</span>
+                </div>
+            </div>
+            <div class="analytics-charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Ingresos Mensuales</h2>
+                    </div>
+                    <div class="chart-body"><canvas id="analytics-bar-chart"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Tendencia de Ahorro</h2>
+                    </div>
+                    <div class="chart-body"><canvas id="analytics-savings-chart"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Gastos por Categoría</h2>
+                    </div>
+                    <div class="chart-body"><canvas id="analytics-category-bar"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Evolución del Balance</h2>
+                    </div>
+                    <div class="chart-body"><canvas id="analytics-balance-chart"></canvas></div>
+                </div>
+            </div>
+            <div class="insights-card">
+                <div class="chart-header">
+                    <h2>💡 Insights Financieros</h2>
+                </div>
+                <div class="insights-grid" id="insights-grid"></div>
+            </div>
+        </div>
+
+        <!-- ==================== METAS VIEW ==================== -->
+        <div class="section-view" id="view-metas">
+            <div class="metas-header-row">
+                <div class="metas-overview">
+                    <div class="metas-stat">
+                        <span class="metas-stat-value" id="metas-total-saved">$0</span>
+                        <span class="metas-stat-label">Total Ahorrado</span>
+                    </div>
+                    <div class="metas-stat">
+                        <span class="metas-stat-value" id="metas-total-target">$0</span>
+                        <span class="metas-stat-label">Meta Total</span>
+                    </div>
+                    <div class="metas-stat">
+                        <span class="metas-stat-value" id="metas-progress-pct">0%</span>
+                        <span class="metas-stat-label">Progreso</span>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-add-goal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Nueva Meta
+                </button>
+            </div>
+            <div class="metas-main-grid">
+                <div class="metas-progress-ring-card">
+                    <canvas id="metas-ring-chart" width="220" height="220"></canvas>
+                    <span class="ring-label">Progreso General</span>
+                </div>
+                <div class="metas-detail-grid" id="metas-detail-grid"></div>
+            </div>
+            <div class="chart-card" style="margin-top:24px">
+                <div class="chart-header">
+                    <h2>📈 Ahorro Acumulado</h2>
+                </div>
+                <div class="chart-body"><canvas id="metas-savings-trend"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ==================== AJUSTES VIEW ==================== -->
+        <div class="section-view" id="view-ajustes">
+            <div class="settings-grid">
+                <!-- Profile -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                            height="22">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <h3>Perfil</h3>
+                    </div>
+                    <div class="settings-form">
+                        <div class="form-group"><label>Nombre</label><input type="text" class="form-input"
+                                value="Carlos García"></div>
+                        <div class="form-group"><label>Email</label><input type="email" class="form-input"
+                                value="carlos@fincontrol.app"></div>
+                        <div class="form-group"><label>Moneda</label>
+                            <select class="form-input">
+                                <option>MXN — Peso Mexicano</option>
+                                <option>USD — Dólar</option>
+                                <option>EUR — Euro</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" id="btn-save-profile">Guardar Cambios</button>
+                    </div>
+                </div>
+                <!-- Preferences -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                            height="22">
+                            <path
+                                d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <h3>Preferencias</h3>
+                    </div>
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div><span class="toggle-label">Modo Oscuro</span><span class="toggle-desc">Tema oscuro para
+                                    mayor comodidad</span></div>
+                            <label class="toggle-switch"><input type="checkbox" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <div class="toggle-item">
+                            <div><span class="toggle-label">Notificaciones</span><span class="toggle-desc">Alertas de
+                                    pagos y metas</span></div>
+                            <label class="toggle-switch"><input type="checkbox" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <div class="toggle-item">
+                            <div><span class="toggle-label">Animaciones</span><span class="toggle-desc">Efectos visuales
+                                    y transiciones</span></div>
+                            <label class="toggle-switch"><input type="checkbox" id="toggle-animations" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <div class="toggle-item">
+                            <div><span class="toggle-label">Sonidos</span><span class="toggle-desc">Feedback auditivo en
+                                    acciones</span></div>
+                            <label class="toggle-switch"><input type="checkbox"><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                    </div>
+                </div>
+                <!-- Categories -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                            height="22">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
+                            <line x1="7" y1="7" x2="7.01" y2="7" />
+                        </svg>
+                        <h3>Categorías</h3>
+                    </div>
+                    <div class="categories-list" id="settings-categories-list"></div>
+                    <div class="add-category-row" style="margin-top:12px">
+                        <input type="text" class="form-input" id="new-category-name" placeholder="Nueva categoría...">
+                        <input type="color" class="color-picker" id="new-category-color" value="#8b5cf6">
+                        <button class="btn-small" id="btn-add-category">+</button>
+                    </div>
+                </div>
+                <!-- Data Management -->
+                <div class="settings-card">
+                    <div class="settings-card-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                            height="22">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <h3>Datos</h3>
+                    </div>
+                    <p class="settings-desc">Exporta o gestiona tus datos financieros. Los archivos se descargarán en tu
+                        dispositivo.</p>
+                    <div class="btn-group" style="margin-top:16px">
+                        <button class="btn-secondary" id="btn-export-csv">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                height="16">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Exportar CSV
+                        </button>
+                        <button class="btn-secondary" id="btn-export-json">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                height="16">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Exportar JSON
+                        </button>
+                    </div>
+                    <div class="danger-zone">
+                        <h4>⚠️ Zona de Peligro</h4>
+                        <p class="settings-desc">Esta acción eliminará todos tus datos de forma permanente.</p>
+                        <button class="btn-danger" id="btn-reset-data" style="margin-top:10px">Resetear Todos los
+                            Datos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: Add Transaction -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Nueva Transacción</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="transaction-form">
+                <div class="form-row">
+                    <div class="form-group"><label>Tipo</label>
+                        <select class="form-input" id="form-type">
+                            <option value="ingreso">Ingreso</option>
+                            <option value="gasto">Gasto</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Fecha</label><input type="date" class="form-input" id="form-date"
+                            required></div>
+                </div>
+                <div class="form-group"><label>Descripción</label><input type="text" class="form-input"
+                        id="form-description" placeholder="Ej: Pago de nómina..." required></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Categoría</label>
+                        <select class="form-input" id="form-category">
+                            <option value="Salario">Salario</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Inversiones">Inversiones</option>
+                            <option value="Alimentación">Alimentación</option>
+                            <option value="Vivienda">Vivienda</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Entretenimiento">Entretenimiento</option>
+                            <option value="Servicios">Servicios</option>
+                            <option value="Salud">Salud</option>
+                            <option value="Educación">Educación</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Monto</label><input type="number" class="form-input" id="form-amount"
+                            placeholder="0.00" step="0.01" min="0" required></div>
+                </div>
+                <div class="form-group"><label>Estado</label>
+                    <select class="form-input" id="form-status">
+                        <option value="completado">Completado</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Agregar Transacción</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Goal -->
+    <div class="modal-overlay" id="modal-goal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Nueva Meta</h2>
+                <button class="modal-close" id="modal-goal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="goal-form">
+                <div class="form-group"><label>Nombre de la meta</label><input type="text" class="form-input"
+                        id="goal-name" placeholder="Ej: Fondo de emergencia..." required></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Monto actual</label><input type="number" class="form-input"
+                            id="goal-current" value="0" min="0" step="0.01" required></div>
+                    <div class="form-group"><label>Meta objetivo</label><input type="number" class="form-input"
+                            id="goal-target" placeholder="50000" min="1" step="0.01" required></div>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-options">
+                        <div class="color-option active" data-color="purple"
+                            style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"></div>
+                        <div class="color-option" data-color="blue"
+                            style="background:linear-gradient(135deg,#3b82f6,#2563eb)"></div>
+                        <div class="color-option" data-color="green"
+                            style="background:linear-gradient(135deg,#10b981,#059669)"></div>
+                        <div class="color-option" data-color="orange"
+                            style="background:linear-gradient(135deg,#f97316,#ea580c)"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modal-goal-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Crear Meta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+    <script src="charts.js"></script>
+</body>
+
+</html>
