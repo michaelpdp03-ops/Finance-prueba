@@ -126,11 +126,11 @@ function initNavigation() {
     const pageSubtitle = document.getElementById('page-subtitle');
 
     const sectionTitles = {
-        dashboard: { title: 'Dashboard', subtitle: 'Bienvenido de vuelta, Carlos 👋' },
-        transacciones: { title: 'Transacciones', subtitle: 'Gestiona tus ingresos y gastos 💰' },
-        analytics: { title: 'Analíticas', subtitle: 'Visualiza tus tendencias financieras 📊' },
-        metas: { title: 'Metas', subtitle: 'Alcanza tus objetivos financieros 🎯' },
-        ajustes: { title: 'Ajustes', subtitle: 'Personaliza tu experiencia ⚙️' },
+        dashboard: { title: 'Dashboard', subtitle: 'Bienvenido de vuelta, Carlos' },
+        transacciones: { title: 'Transacciones', subtitle: 'Gestiona tus ingresos y gastos' },
+        analytics: { title: 'Analíticas', subtitle: 'Visualiza tus tendencias financieras' },
+        metas: { title: 'Metas', subtitle: 'Alcanza tus objetivos financieros' },
+        ajustes: { title: 'Ajustes', subtitle: 'Personaliza tu experiencia' },
     };
 
     navItems.forEach(item => {
