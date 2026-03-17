@@ -5,47 +5,54 @@
 
 /* ==================== CSS VARIABLES ==================== */
 :root {
-    --bg-primary: #0a0e1a;
-    --bg-secondary: #111827;
-    --bg-card: rgba(17, 24, 39, 0.7);
-    --bg-card-hover: rgba(30, 41, 59, 0.8);
-    --bg-glass: rgba(255, 255, 255, 0.03);
-    --bg-sidebar: rgba(15, 20, 35, 0.95);
-    --bg-input: rgba(255, 255, 255, 0.05);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --text-accent: #e2e8f0;
-    --accent-purple: #8b5cf6;
-    --accent-purple-glow: rgba(139, 92, 246, 0.3);
-    --accent-blue: #3b82f6;
-    --accent-blue-glow: rgba(59, 130, 246, 0.3);
-    --accent-green: #10b981;
-    --accent-green-glow: rgba(16, 185, 129, 0.3);
-    --accent-red: #ef4444;
-    --accent-red-glow: rgba(239, 68, 68, 0.3);
-    --accent-yellow: #f59e0b;
-    --accent-orange: #f97316;
-    --accent-pink: #ec4899;
-    --accent-cyan: #06b6d4;
-    --gradient-purple: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
-    --gradient-green: linear-gradient(135deg, #10b981, #059669);
-    --gradient-red: linear-gradient(135deg, #ef4444, #dc2626);
-    --gradient-mixed: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #06b6d4 100%);
-    --border-glass: rgba(255, 255, 255, 0.08);
-    --border-active: rgba(139, 92, 246, 0.5);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-    --shadow-glow-purple: 0 0 20px rgba(139, 92, 246, 0.15);
-    --shadow-glow-blue: 0 0 20px rgba(59, 130, 246, 0.15);
-    --shadow-glow-green: 0 0 20px rgba(16, 185, 129, 0.15);
-    --sidebar-width: 260px;
+    --bg-primary: #0a0a0c;
+    --bg-secondary: #121217;
+    --bg-card: rgba(18, 18, 23, 0.7);
+    --bg-card-hover: rgba(26, 26, 33, 0.85);
+    --bg-glass: rgba(255, 255, 255, 0.02);
+    --bg-sidebar: rgba(10, 10, 12, 0.98);
+    --bg-input: rgba(255, 255, 255, 0.03);
+    --text-primary: #f8f8f2;
+    --text-secondary: #a0a0ab;
+    --text-muted: #6b6b7a;
+    --text-accent: #e5e5d5;
+    
+    /* Champagne Gold & Indigo Theme */
+    --accent-purple: #dfc27d;
+    --accent-purple-glow: rgba(223, 194, 125, 0.25);
+    --accent-blue: #4f5b93;
+    --accent-blue-glow: rgba(79, 91, 147, 0.3);
+    --accent-green: #a3c9a8;
+    --accent-green-glow: rgba(163, 201, 168, 0.3);
+    --accent-red: #d98a8a;
+    --accent-red-glow: rgba(217, 138, 138, 0.3);
+    
+    --accent-yellow: #e5c07b;
+    --accent-orange: #d19a66;
+    --accent-pink: #c678dd;
+    --accent-cyan: #56b6c2;
+    
+    --gradient-purple: linear-gradient(135deg, #dfc27d, #c4a352);
+    --gradient-blue: linear-gradient(135deg, #6c7dd2, #4f5b93);
+    --gradient-green: linear-gradient(135deg, #b0d4b5, #88b08f);
+    --gradient-red: linear-gradient(135deg, #e59999, #c47676);
+    --gradient-mixed: linear-gradient(135deg, #dfc27d 0%, #c4a352 50%, #ebd7a3 100%);
+    
+    --border-glass: rgba(255, 255, 255, 0.04);
+    --border-active: rgba(223, 194, 125, 0.4);
+    
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-glow-purple: 0 0 24px rgba(223, 194, 125, 0.15);
+    --shadow-glow-blue: 0 0 24px rgba(79, 91, 147, 0.15);
+    --shadow-glow-green: 0 0 24px rgba(163, 201, 168, 0.15);
+    
+    --sidebar-width: 280px;
     --header-height: 80px;
-    --border-radius: 16px;
-    --border-radius-sm: 10px;
-    --border-radius-xs: 6px;
+    --border-radius: 20px;
+    --border-radius-sm: 12px;
+    --border-radius-xs: 8px;
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -83,9 +90,9 @@ body::before {
     width: 100%;
     height: 100%;
     background:
-        radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+        radial-gradient(ellipse at 20% 50%, rgba(223, 194, 125, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(79, 91, 147, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(163, 201, 168, 0.02) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
     animation: bgPulse 8s ease-in-out infinite alternate;
@@ -93,7 +100,7 @@ body::before {
 
 @keyframes bgPulse {
     0% {
-        opacity: 0.6;
+        opacity: 0.8;
     }
 
     100% {
